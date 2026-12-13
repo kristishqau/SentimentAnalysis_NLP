@@ -32,3 +32,7 @@ htmlcov/
 .pytest_cache/
 .pytest-tmp/
 .ruff_cache/
+
+# Local exports and working files
+/output/
+/tmp/
