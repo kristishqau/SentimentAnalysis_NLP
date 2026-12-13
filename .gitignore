@@ -36,3 +36,6 @@ htmlcov/
 # Local exports and working files
 /output/
 /tmp/
+/data/twitter_training.csv
+/data/twitter_validation.csv
+/data/.download-*/

@@ -10,6 +10,7 @@ Generate the trusted artifact locally from the reviewed pipeline:
 
 ```bash
 uv sync --locked --extra dev
+python scripts/download_data.py
 uv run sentiment-benchmark --jobs 2
 ```
 

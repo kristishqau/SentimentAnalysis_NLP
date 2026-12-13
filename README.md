@@ -12,7 +12,8 @@ A production-minded NLP system for four-class, entity-focused tweet sentiment. T
 - **0.6355 ± 0.0140 macro-F1** with Twitter-RoBERTa on five leakage-resistant folds.
 - **11.76% relative macro-F1 improvement** over the strongest classical baseline.
 - **Zero** tweet-ID, exact-text, or normalized-text overlap in every published fold.
-- **30 tests and 90%+ coverage**, Python 3.11–3.14 CI, dependency auditing, and a
+- **30 tests and 90%+ coverage of the measured code** (excludes the transformer
+  training module), Python 3.11–3.14 CI, dependency auditing, and a
   container smoke test.
 
 See the [project status](docs/PROJECT_STATUS.md) for a short overview of the results
@@ -97,9 +98,19 @@ python -m pip install --upgrade pip
 python -m pip install -e ".[dev,notebook]"
 ```
 
-Train with the audited defaults:
+For a quick local demo, train on the synthetic fixture:
 
 ```bash
+uv run sentiment-train --data tests/fixtures/container_smoke.csv \
+  --holdout-folds 2 --cv-folds 2 --max-features 100 --jobs 1
+uv run sentiment-demo --model artifacts/sentiment_model.joblib
+```
+
+Open `http://127.0.0.1:8000`. The synthetic model is for checking the workflow.
+To train the benchmark model, download the original CSVs and run the defaults:
+
+```bash
+python scripts/download_data.py
 uv run sentiment-train
 ```
 
@@ -197,8 +208,8 @@ confusion directions without reusing the test folds for model selection.
 Run the same local gates as CI:
 
 ```bash
-uv run ruff check src tests notebooks
-uv run ruff format --check src tests notebooks
+uv run ruff check src tests notebooks scripts
+uv run ruff format --check src tests notebooks scripts
 uv run pytest
 uv run pip-audit
 ```
@@ -211,7 +222,8 @@ tests/                    invariant-focused unit and integration tests
 notebooks/                recruiter-friendly exploration and audit narrative
 reports/                  model card, data card, and experiment evidence
 docs/                     architecture narrative and verified demo media
-data/                     source CSV files
+data/                     dataset provenance and local downloads
+scripts/                  checksum-verified dataset download
 .github/                  CI and automated dependency maintenance
 ```
 
@@ -219,7 +231,9 @@ data/                     source CSV files
 
 This is an educational portfolio project, not a moderation or decision-making system. The data contains offensive language, platform-specific entities, mislabeled or ambiguous examples, duplicated augmentations, and historical social-media language. Performance—especially for **Irrelevant**—is not adequate for high-impact use. Do not infer emotions, intent, identity, mental state, or personal traits from predictions.
 
-The MIT license covers project code and documentation. The source dataset is published as CC0/Public Domain; see the [dataset provenance, hashes, and rights boundary](data/README.md). Privacy, platform, and third-party-content obligations still require separate consideration.
+The MIT license covers project code and documentation. The upstream mirror labels the
+dataset CC0/Public Domain. See the [dataset provenance and hashes](data/README.md)
+for details about the source and its contents.
 
 ## License
 

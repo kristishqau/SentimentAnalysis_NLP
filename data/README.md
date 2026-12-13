@@ -4,11 +4,12 @@ These files are the **Twitter Entity Sentiment Analysis** dataset attributed to 
 Kaggle publisher `passionate-nlp` / `jp797498e`:
 
 - [Original Kaggle dataset](https://www.kaggle.com/datasets/jp797498e/twitter-entity-sentiment-analysis)
-- [Maintained Kaggle mirror and dataset card](https://huggingface.co/datasets/haoxianc/jp797498e_twitter-entity-sentiment-analysis)
+- [Hugging Face mirror and dataset card](https://huggingface.co/datasets/haoxianc/jp797498e_twitter-entity-sentiment-analysis)
 
 The mirror records the source dataset as **CC0 1.0 / Public Domain** and preserves
-the original attribution. This was checked on 2026-10-21. The CSVs remain in this
-repository for exact experiment reproduction under that published metadata.
+the original attribution. From the repository root, run `python scripts/download_data.py`
+to retrieve the CSVs from a pinned mirror revision. The script verifies the SHA-256
+hashes below, so the files match the published experiment inputs.
 
 ## Integrity
 

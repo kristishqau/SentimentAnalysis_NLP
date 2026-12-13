@@ -33,6 +33,7 @@ notebook = [
   "ipykernel>=6.29,<7",
   "matplotlib>=3.8,<4",
   "seaborn>=0.13,<1",
+  "tornado>=6.6.1,<7",
 ]
 dev = [
   "build>=1.2,<2",
@@ -44,6 +45,7 @@ dev = [
 transformer = [
   "accelerate>=1,<2",
   "datasets>=5.0.1,<6",
+  "filelock>=4.3.0,<5",
   "torch>=2.2,<3",
   "transformers>=5,<6",
 ]
